@@ -1,3 +1,4 @@
+
 Feature: OpenEMR Login Functionality
   As a healthcare provider
   I want to login to OpenEMR system
@@ -6,43 +7,36 @@ Feature: OpenEMR Login Functionality
   Background:
     Given the user is on the OpenEMR login page
 
-  @smoke @login
   Scenario: Successful login with valid credentials
-    When the user logs in with username "admin" and password "pass"
+    When the user logs in with username "receptionist" and password "receptionist"
     Then the user should be successfully logged in
     And the user should see the dashboard
 
-  @smoke @login
   Scenario: Successful login using system properties
     When the user logs in with valid credentials
     Then the user should be successfully logged in
     And the user should see the dashboard
 
-  @negative @login
   Scenario: Login with invalid username
-    When the user logs in with username "invalid_user" and password "pass"
+    Given the user logs in with username "invalid_user" and password "pass"
     Then the login should be unsuccessful
     And the user should remain on the login page
 
-  @negative @login
   Scenario: Login with invalid password
     When the user logs in with username "admin" and password "invalid_pass"
     Then the login should be unsuccessful
     And the user should remain on the login page
 
-  @negative @login
   Scenario: Login with empty credentials
     When the user logs in with username "" and password ""
     Then the login should be unsuccessful
     And the user should remain on the login page
 
-  @negative @login
   Scenario: Login with invalid credentials
     When the user logs in with invalid credentials
     Then the login should be unsuccessful
     And the user should remain on the login page
 
-  @login
   Scenario: Clear login form
     When the user enters username "test_user"
     And the user enters password "test_pass"

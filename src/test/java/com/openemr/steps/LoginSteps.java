@@ -41,7 +41,7 @@ public class LoginSteps {
         loginPage.clickLoginButton();
     }
     
-    @When("the user logs in with username {string} and password {string}")
+    @Given("the user logs in with username {string} and password {string}")
     public void theUserLogsInWithUsernameAndPassword(String username, String password) {
         loginPage.loginWith(username, password);
     }

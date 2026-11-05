@@ -44,7 +44,7 @@ public class ConfigManager {
     }
     
     public String getBaseUrl() {
-        return getProperty("base.url", 
+        return getProperty("webdriver.base.url",
             "https://demo.openemr.io/openemr/interface/login/login.php?site=default");
     }
     

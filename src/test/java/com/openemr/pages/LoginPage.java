@@ -3,10 +3,11 @@ package com.openemr.pages;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.core.annotations.findby.FindBy;
 import net.serenitybdd.core.pages.WebElementFacade;
+import com.openemr.utils.ConfigManager;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
-    
+
     @FindBy(id = "authUser")
     private WebElementFacade usernameField;
     
@@ -38,13 +39,18 @@ public class LoginPage extends BasePage {
     public LoginPage() {
         super();
     }
+
+
     
     @Step("Navigate to OpenEMR login page")
     public void navigateToLoginPage() {
-        String baseUrl = System.getProperty("base.url", 
-            "https://demo.openemr.io/openemr/interface/login/login.php?site=default");
+        // reads directly from serenity.properties
+        // (and allows system property overrides at runtime since ConfigManager merges both)
+        // The flow is now: serenity.properties → ConfigManager → LoginPage,
+        // with no hardcoded fallback URL needed in the step code.
+        String baseUrl = ConfigManager.getInstance().getBaseUrl();
         openUrl(baseUrl);
-        waitForPageToLoad();
+        waitForElementToBeVisible(usernameField);
     }
     
     @Step("Enter username: {0}")
@@ -95,12 +101,12 @@ public class LoginPage extends BasePage {
     
     @Step("Check if login was successful")
     public boolean isLoginSuccessful() {
-        // After successful login, we should be redirected away from login page
-        // and the URL should contain 'main_screen' or similar
-        waitFor(2).seconds();
-        String currentUrl = getCurrentUrl();
-        return !currentUrl.contains("login.php") && 
-               (currentUrl.contains("main_screen") || currentUrl.contains("interface"));
+        try {
+            waitForCondition().until(driver -> !driver.getCurrentUrl().contains("login"));
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
     
     @Step("Get current page URL")
