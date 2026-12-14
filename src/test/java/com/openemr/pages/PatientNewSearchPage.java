@@ -11,7 +11,7 @@ public class PatientNewSearchPage extends BasePage{
     @FindBy(xpath = "//*[@id='mainMenu']/div/div[6]/div/ul/li[1]/div")
     private WebElementFacade patientNewSearch;
 
-    @FindBy(id = "form_fname")
+    @FindBy(id = "//*[@id=\"form_fname\"]")
     private WebElementFacade patientSearchFirstNameField;
 
     @FindBy(id = "search")

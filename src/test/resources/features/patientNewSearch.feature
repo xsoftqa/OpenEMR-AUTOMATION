@@ -8,9 +8,9 @@ Feature: Manage Patients Miscellaneous Information
   Scenario: View Deceased Patient Information
     Given I am logged into OpenEMR as "admin" with password "pass"
     When I click on the Patient menu and select New Search sub-menu
-    And I enter “Phil” in the Firstname field
+    And I enter "Phil" in the Firstname field
     And Click on the “Search” button
-    And I select “Belford, Phil”
+    And I select "Belford, Phil"
     Then I should see the “Medical Record Dashboard - Phil Belford" open
     When I click on the “Pencil” icon on the right side of the “Demographic” link
     Then I should see the “Edit Current Patient” page
