@@ -26,6 +26,7 @@
     </properties>
 
     <dependencies>
+
         <!-- Serenity BDD Core -->
         <dependency>
             <groupId>net.serenity-bdd</groupId>
